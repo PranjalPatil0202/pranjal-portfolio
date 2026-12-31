@@ -1,0 +1,11 @@
+{
+  "fetchedAt": "2026-12-19T08:56:00.000Z",
+  "repos": [
+    { "name": "event-ticket-booking-system", "description": "Event Ticket Booking System built using TDD for the Incubyte assessment.", "language": "TypeScript", "url": "https://github.com/PranjalPatil0202/event-ticket-booking-system", "homepage": "https://eventora-beta-indol.vercel.app", "pushedAt": "2026-12-13T17:14:32Z" },
+    { "name": "Roxiler_System_Coding_Challenge", "description": null, "language": "JavaScript", "url": "https://github.com/PranjalPatil0202/Roxiler_System_Coding_Challenge", "homepage": null, "pushedAt": "2026-09-07T12:33:40Z" },
+    { "name": "ResumeIQ-JobFit-Analyzer", "description": "Built an AI-powered Resume Analyzer using Django, React, and PostgreSQL with resume parsing, skill extraction, and job recommendations based on user skills.", "language": "Python", "url": "https://github.com/PranjalPatil0202/ResumeIQ-JobFit-Analyzer", "homepage": "https://resume-iq-job-fit-analyzer.vercel.app", "pushedAt": "2026-06-23T04:48:31Z" },
+    { "name": "store-rating-platform", "description": null, "language": "JavaScript", "url": "https://github.com/PranjalPatil0202/store-rating-platform", "homepage": null, "pushedAt": "2026-06-05T11:31:05Z" },
+    { "name": "smart-leads-dashboard", "description": null, "language": "TypeScript", "url": "https://github.com/PranjalPatil0202/smart-leads-dashboard", "homepage": null, "pushedAt": "2026-05-20T17:22:41Z" },
+    { "name": "toxicshield-ai", "description": null, "language": "Python", "url": "https://github.com/PranjalPatil0202/toxicshield-ai", "homepage": "https://toxicshield-ai.vercel.app", "pushedAt": "2026-05-14T08:22:37Z" }
+  ]
+}

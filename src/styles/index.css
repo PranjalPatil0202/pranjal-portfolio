@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: #ffffff;
+  --color-bg-soft: #f8fafc;
+  --color-brand: #2563eb;
+  --color-brand-600: #1d4ed8;
+  --color-brand-2: #3b82f6;
+  --color-accent: #06b6d4;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-subtle: #64748b;
+  --color-line: #e2e8f0;
+  --color-surface: #eff6ff;
+
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 24px 48px -20px rgb(37 99 235 / 0.28);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-ink;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: rgb(37 99 235 / 0.16); }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-brand;
+  }
+  .card { @apply rounded-2xl border border-line bg-white shadow-soft; }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[0.8rem] font-medium text-muted;
+  }
+  .dot-grid {
+    background-image: radial-gradient(rgb(37 99 235 / 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* Hero cube: pure CSS 3D, animated only when motion is allowed */
+.cube { transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(38deg); }
+.cube > span {
+  position: absolute; inset: 0; border: 1px solid rgb(37 99 235 / 0.35);
+  background: linear-gradient(135deg, rgb(239 246 255 / 0.9), rgb(6 182 212 / 0.12));
+}
+.cube > span:nth-child(1) { transform: translateZ(var(--h)); }
+.cube > span:nth-child(2) { transform: rotateY(180deg) translateZ(var(--h)); }
+.cube > span:nth-child(3) { transform: rotateY(90deg) translateZ(var(--h)); }
+.cube > span:nth-child(4) { transform: rotateY(-90deg) translateZ(var(--h)); }
+.cube > span:nth-child(5) { transform: rotateX(90deg) translateZ(var(--h)); }
+.cube > span:nth-child(6) { transform: rotateX(-90deg) translateZ(var(--h)); }
+@media (prefers-reduced-motion: no-preference) {
+  .cube { animation: cube-spin 28s linear infinite; }
+}
+@keyframes cube-spin {
+  from { transform: rotateX(-24deg) rotateY(0deg); }
+  to { transform: rotateX(-24deg) rotateY(360deg); }
+}
+
+/* Pipeline packet animation */
+@keyframes flow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .flow-line { animation: flow 1.2s linear infinite; }
+}
