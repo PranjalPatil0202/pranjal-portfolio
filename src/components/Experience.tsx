@@ -59,6 +59,11 @@ export function Experience() {
                       >
                         {isCurrent && <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />}
                         {exp.period}
+                        {exp.status && (
+                          <span className="ml-1 rounded-full bg-emerald-50 px-2 py-0.5 font-sans text-[0.7rem] font-semibold text-emerald-700">
+                            {exp.status}
+                          </span>
+                        )}
                       </p>
                     </header>
 

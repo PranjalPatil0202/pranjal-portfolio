@@ -4,6 +4,8 @@ export const projects: Project[] = [
   {
     id: 'call-for-naukri',
     index: '01',
+    theme: { bg: '#1d4ed8', tone: 'dark', accent: '#67e8f9' },
+    tagline: 'Hiring, matched by AI.',
     name: 'Call For Naukri',
     category: 'AI-Powered Multi-Tenant Hiring Platform',
     summary:
@@ -53,6 +55,8 @@ export const projects: Project[] = [
   {
     id: 'resumeiq',
     index: '02',
+    theme: { bg: '#cffafe', tone: 'light', accent: '#0e7490' },
+    tagline: 'Resumes, read by NLP.',
     name: 'ResumeIQ',
     category: 'AI-Powered Resume Analyzer & Job Recommendation System',
     summary:
@@ -95,6 +99,8 @@ export const projects: Project[] = [
   {
     id: 'toxicshield',
     index: '03',
+    theme: { bg: '#0f172a', tone: 'dark', accent: '#22d3ee' },
+    tagline: 'Comments, moderated live.',
     name: 'ToxicShield AI',
     category: 'AI-Powered Offensive Comment Detection System',
     summary:

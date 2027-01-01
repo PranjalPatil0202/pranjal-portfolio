@@ -4,6 +4,7 @@ import { ArrowRight, MousePointerClick, X } from 'lucide-react'
 import { skillEvidence, skills } from '../data/skills'
 import { projects } from '../data/projects'
 import { SectionHeading } from './ui/SectionHeading'
+import { SHOW_PROJECT } from './Projects'
 import { Reveal } from './ui/Reveal'
 
 // Layout: larger categories get wider cards so the grid fills evenly.
@@ -109,6 +110,7 @@ export function Skills() {
                     <li key={id}>
                       <a
                         href={`#${id}`}
+                        onClick={() => window.dispatchEvent(new CustomEvent(SHOW_PROJECT, { detail: id }))}
                         className="group inline-flex min-h-9 items-center gap-1.5 rounded-full bg-surface px-3.5 text-[0.85rem] font-semibold text-brand transition hover:bg-brand hover:text-white"
                       >
                         {projectName(id)}

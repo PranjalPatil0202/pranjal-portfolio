@@ -29,7 +29,7 @@ All text lives in `src/data/`, separate from the components:
 | `personal.ts` | Name, email, photo, education, social links |
 | `skills.ts` | Skill categories, plus `skillEvidence`: which projects use each skill |
 | `experience.ts` | Internship timeline |
-| `projects.ts` | The three project case studies and their links |
+| `projects.ts` | The three project case studies, their links and showcase colours (`theme`) |
 | `achievements.ts` | Achievements |
 | `certifications.ts` | Certifications. Add `verifyUrl` to show a "Verify" link on a card |
 | `github.json` | Generated at build time. Don't edit by hand |
@@ -87,9 +87,11 @@ In a local build without either, those tags are left out.
 
 ```
 src/
-  components/      Navbar, Hero, About, Skills, Experience, Projects,
-                   ProjectShowcase (flagship), ProjectCard (case study),
-                   Achievements, Certifications, GitHubActivity, Contact, Footer
+  components/      Navbar, Hero, About, Skills, Experience,
+                   Projects (pinned colour-wipe showcase), CaseStudyPanel (full details),
+                   Achievements, Certifications, GitHubActivity, Finale, Contact, Footer
+    fx/            WordReveal, ScrambleText, CountUp, Marquee, Magnetic, ScrollProgress
+    three/         HeroScene (3D hero)
     ui/            Button, Reveal, SectionHeading, BrandIcons
     visuals/       Coded illustrations: dashboard, pipeline, resume, moderation
   data/            All content (typed)

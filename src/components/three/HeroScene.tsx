@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Environment, Float, Lightformer, MeshDistortMaterial } from '@react-three/drei'
+import { Environment, Float, Lightformer, MeshDistortMaterial, PerformanceMonitor } from '@react-three/drei'
 import * as THREE from 'three'
 import type { MotionValue } from 'motion/react'
 
@@ -83,6 +83,8 @@ export default function HeroScene({ reduced, progress }: { reduced: boolean; pro
   const wrap = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(true)
   const [small] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640)
+  // Drops resolution on slow machines, raises it again when there is headroom
+  const [dpr, setDpr] = useState(1.5)
 
   // Stop rendering when the hero scrolls out of view
   useEffect(() => {
@@ -96,11 +98,12 @@ export default function HeroScene({ reduced, progress }: { reduced: boolean; pro
   return (
     <div ref={wrap} className="absolute inset-0" aria-hidden="true">
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={dpr}
         camera={{ position: [0, 0, 7.4], fov: 42 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
         frameloop={reduced ? 'demand' : visible ? 'always' : 'never'}
       >
+        <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.5)} flipflops={3} onFallback={() => setDpr(1)} />
         <ambientLight intensity={0.35} />
         <hemisphereLight args={['#ffffff', '#1e3a8a', 0.8]} />
         <directionalLight position={[3, 4, 5]} intensity={1.6} />

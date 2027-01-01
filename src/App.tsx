@@ -9,6 +9,7 @@ import { Achievements } from './components/Achievements'
 import { Certifications } from './components/Certifications'
 import { GitHubActivity } from './components/GitHubActivity'
 import { Contact } from './components/Contact'
+import { Finale } from './components/Finale'
 import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/fx/ScrollProgress'
 import { Marquee } from './components/fx/Marquee'
@@ -35,6 +36,7 @@ export default function App() {
         <Achievements />
         <Certifications />
         <GitHubActivity />
+        <Finale />
         <Contact />
       </main>
       <Footer />

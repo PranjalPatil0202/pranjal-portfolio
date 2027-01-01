@@ -27,7 +27,3 @@ export function ProjectLinks({ links, name }: { links: ProjectLink[]; name: stri
     </div>
   )
 }
-
-export function IllustrationNote() {
-  return <p className="mt-2.5 text-right font-mono text-[0.68rem] text-subtle">Illustration · sample data</p>
-}

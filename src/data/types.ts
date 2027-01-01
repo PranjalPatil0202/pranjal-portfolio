@@ -21,6 +21,8 @@ export interface Experience {
   summary: string
   points: string[]
   tags: string[]
+  /** e.g. 'Completed' */
+  status?: string
 }
 
 export interface ProjectLink {
@@ -29,8 +31,20 @@ export interface ProjectLink {
   kind: 'live' | 'github'
 }
 
+export interface ProjectTheme {
+  /** Stage background */
+  bg: string
+  /** 'dark' = light text on a dark background */
+  tone: 'dark' | 'light'
+  /** Accent for the second headline line and chips */
+  accent: string
+}
+
 export interface Project {
   id: string
+  theme: ProjectTheme
+  /** Short line shown under the name in the showcase */
+  tagline: string
   index: string
   name: string
   category: string
