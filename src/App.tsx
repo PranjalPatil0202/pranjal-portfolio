@@ -14,6 +14,7 @@ import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/fx/ScrollProgress'
 import { Preloader } from './components/fx/Preloader'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { useAfterIntro } from './lib/intro'
 
 // The traveling 3D shape loads in its own chunk after the page has painted
 const Companion = lazy(() => import('./components/three/Companion'))
@@ -32,12 +33,13 @@ class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
 export default function App() {
   useSmoothScroll()
   const reduced = useReducedMotion()
+  const introDone = useAfterIntro()
   return (
     // reducedMotion="user" disables transform animations for people who prefer reduced motion
     <MotionConfig reducedMotion="user">
       <Preloader />
       <ScrollProgress />
-      {!reduced && (
+      {!reduced && introDone && (
         <Quiet>
           <Suspense fallback={null}>
             <Companion />

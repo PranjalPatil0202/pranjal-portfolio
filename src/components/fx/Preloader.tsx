@@ -3,14 +3,13 @@ import { motion } from 'motion/react'
 import { PLAY_INTRO } from '../../lib/intro'
 
 /**
- * Intro: small 3D cubes fly in and build the "PN" logo, hold for a moment with the name,
+ * Intro: small 3D cubes fly in and build the "PP" logo, hold for a moment with the name,
  * then burst outward while the white screen fades to reveal the hero.
  * Plays once per session (see lib/intro.ts); click, tap or Escape skips it.
  */
 
 // 5 x 7 pixel letters
 const P = ['XXXX.', 'X...X', 'X...X', 'XXXX.', 'X....', 'X....', 'X....']
-const N = ['X...X', 'XX..X', 'XX..X', 'X.X.X', 'X..XX', 'X..XX', 'X...X']
 const DURATION = 1.55
 
 // Small seeded random so the pattern looks the same every visit
@@ -41,7 +40,7 @@ export function Preloader() {
     const list: { x: number; y: number; from: number[]; to: number[]; land: number }[] = []
     const cols = 11
     const rows = 7
-    ;[P, N].forEach((letter, li) =>
+    ;[P, P].forEach((letter, li) =>
       letter.forEach((row, y) =>
         [...row].forEach((c, x) => {
           if (c !== 'X') return

@@ -3,7 +3,7 @@ import type { SocialLink } from './types'
 export const personal = {
   name: 'Pranjal Patil',
   fullName: 'Pranjal Nandu Patil',
-  initials: 'PN',
+  initials: 'PP',
   title: 'Software Engineer | Full-Stack Developer | AI/ML Enthusiast',
   email: 'pranjal9814patil@gmail.com',
   /** Public Google Drive link to the resume (opens Drive's viewer, which has a Download button) */

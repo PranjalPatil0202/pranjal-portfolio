@@ -7,7 +7,7 @@ import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
 import { WordReveal } from './fx/WordReveal'
 import { Magnetic } from './fx/Magnetic'
 import { Slot } from './fx/Slot'
-import { INTRO_DELAY } from '../lib/intro'
+import { INTRO_DELAY, useAfterIntro } from '../lib/intro'
 
 // The 3D scene loads in its own chunk, after the text has painted.
 const HeroScene = lazy(() => import('./three/HeroScene'))
@@ -42,6 +42,8 @@ const HEADLINE = 'Building Intelligent Software. Engineering Scalable Solutions.
 
 export function Hero() {
   const reduced = useReducedMotion() ?? false
+  // The 3D scene loads after the intro, so the intro plays smoothly
+  const introDone = useAfterIntro()
   const sectionRef = useRef<HTMLElement>(null)
   // 0 at the top of the page, 1 once the hero has scrolled out of view
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
@@ -178,7 +180,7 @@ export function Hero() {
           <div className="pointer-events-none absolute -inset-x-[34%] -inset-y-[30%]">
             <SceneBoundary>
               <Suspense fallback={<SceneFallback />}>
-                <HeroScene reduced={reduced} progress={scrollYProgress} />
+                {introDone ? <HeroScene reduced={reduced} progress={scrollYProgress} /> : <SceneFallback />}
               </Suspense>
             </SceneBoundary>
           </div>

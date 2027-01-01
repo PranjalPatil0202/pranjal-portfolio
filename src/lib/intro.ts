@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 /**
  * The cube-logo intro plays once per browser session, and never for people who prefer
  * reduced motion. While it plays, the hero's entrance animations wait for it.
@@ -21,3 +23,14 @@ function decide(): boolean {
 export const PLAY_INTRO = decide()
 /** Seconds the hero entrance waits for the intro to finish */
 export const INTRO_DELAY = PLAY_INTRO ? 1.55 : 0
+
+/** True once the intro has finished (immediately if it isn't playing), so heavy 3D can wait for it */
+export function useAfterIntro() {
+  const [done, setDone] = useState(!PLAY_INTRO)
+  useEffect(() => {
+    if (done) return
+    const t = setTimeout(() => setDone(true), INTRO_DELAY * 1000 + 100)
+    return () => clearTimeout(t)
+  }, [done])
+  return done
+}
