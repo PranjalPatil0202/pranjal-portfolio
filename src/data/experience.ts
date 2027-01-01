@@ -4,10 +4,10 @@ export const experience: Experience[] = [
   {
     role: 'Python Developer Intern',
     company: 'Bhalchandraya Innovative Services Pvt. Ltd.',
-    period: 'Jun 2026 – Present',
+    period: 'Jun 2026 – Dec 2026',
     location: 'Pimpri, Pune · On-site',
     summary:
-      'Working on Call For Naukri, a multi-tenant AI job platform with a React/Vite frontend, a Node.js/Express backend and a Python FastAPI resume-matching service.',
+      'Worked on Call For Naukri, a multi-tenant AI job platform with a React/Vite frontend, a Node.js/Express backend and a Python FastAPI resume-matching service.',
     points: [
       'Developed and tested REST APIs using PostgreSQL and Prisma, with JWT and email-OTP authentication.',
       'Integrated Ollama (Mistral) for AI content generation.',

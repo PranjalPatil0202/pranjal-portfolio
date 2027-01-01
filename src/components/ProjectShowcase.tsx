@@ -117,7 +117,7 @@ export function ProjectShowcase({ project }: { project: Project }) {
         {project.contributions && (
           <Reveal delay={0.1} className="rounded-2xl bg-gradient-to-br from-brand to-[#1e40af] p-6 text-white shadow-lift">
             <h4 className="text-[1.05rem] font-bold !text-white">My contributions</h4>
-            <p className="mt-1 text-[0.82rem] text-white/75">As a Python Developer Intern on the team</p>
+            <p className="mt-1 text-[0.82rem] text-white/75">As a Python Developer Intern, Jun – Dec 2026</p>
             <ul className="mt-4 space-y-2.5">
               {project.contributions.map((c) => (
                 <li key={c} className="flex gap-2.5 text-[0.9rem] leading-relaxed text-white/95">

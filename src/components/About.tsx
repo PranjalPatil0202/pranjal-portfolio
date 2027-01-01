@@ -66,8 +66,8 @@ export function About() {
             </p>
             <div className="mt-6 space-y-4 text-[1.04rem] leading-relaxed text-muted">
               <p>
-                As a Python Developer Intern at Bhalchandraya Innovative Services, I work on Call For Naukri, a
-                multi-tenant AI job platform. My work there covers REST API development and testing, PostgreSQL with
+                As a Python Developer Intern at Bhalchandraya Innovative Services (June – December 2026), I worked on Call For Naukri, a
+                multi-tenant AI job platform. My work there covered REST API development and testing, PostgreSQL with
                 Prisma, JWT and email-OTP authentication, Ollama (Mistral) integration and frontend improvements.
               </p>
               <p>

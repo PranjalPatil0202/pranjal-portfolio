@@ -80,7 +80,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand/40 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
             </span>
-            Python Developer Intern · B.Tech CSE &rsquo;27
+            Python &amp; Full-Stack Developer<span className="hidden min-[420px]:inline">&nbsp;· B.Tech CSE &rsquo;27</span>
           </motion.p>
 
           <motion.p {...item(0.05)} className="mt-6 font-display text-lg font-semibold text-muted sm:text-xl">
@@ -198,8 +198,8 @@ export function Hero() {
           </div>
 
           <div className="absolute -bottom-6 left-1/2 w-[86%] -translate-x-1/2 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-soft sm:left-auto sm:-right-6 sm:w-auto sm:translate-x-0">
-            <p className="font-mono text-[0.68rem] tracking-[0.14em] text-subtle uppercase">Currently</p>
-            <p className="mt-0.5 text-[0.9rem] font-semibold text-ink">Working on Call For Naukri</p>
+            <p className="font-mono text-[0.68rem] tracking-[0.14em] text-subtle uppercase">Latest internship</p>
+            <p className="mt-0.5 text-[0.9rem] font-semibold text-ink">Call For Naukri · Jun – Dec 2026</p>
             <p className="text-[0.8rem] text-muted">React · Node.js · FastAPI</p>
           </div>
           </motion.div>
