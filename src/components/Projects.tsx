@@ -298,7 +298,13 @@ function Stage({ project, index, dir, pinned, reduced, onPrev, onNext, onSwipe, 
               }}
               className="relative mx-auto w-full max-w-[560px]"
             >
-              <div className="rounded-[1.6rem] p-3 sm:p-4" style={{ background: dark ? 'rgb(255 255 255 / 0.08)' : 'rgb(255 255 255 / 0.55)' }}>
+              {/* Clicking the illustration also opens the case study (the button above is the keyboard route) */}
+              <div
+                data-cursor="view"
+                onClick={onOpen}
+                className="cursor-pointer rounded-[1.6rem] p-3 transition-transform duration-300 hover:scale-[1.01] sm:p-4"
+                style={{ background: dark ? 'rgb(255 255 255 / 0.08)' : 'rgb(255 255 255 / 0.55)' }}
+              >
                 {VISUAL[project.id]}
               </div>
               <p className="mt-2.5 text-right font-mono text-[0.68rem]" style={{ color: fgSoft }}>
