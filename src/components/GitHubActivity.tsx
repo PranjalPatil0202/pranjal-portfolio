@@ -14,6 +14,15 @@ interface Repo {
   pushedAt: string
 }
 
+// Two colours per language for the glow behind the frosted glass on hover
+const GLOW: Record<string, [string, string]> = {
+  Python: ['#3776ab', '#ffd43b'],
+  JavaScript: ['#f7df1e', '#f59e0b'],
+  TypeScript: ['#3178c6', '#60a5fa'],
+  Java: ['#b07219', '#f89820'],
+}
+const DEFAULT_GLOW: [string, string] = ['#2563eb', '#06b6d4']
+
 const LANG_COLOR: Record<string, string> = {
   Python: '#3572A5',
   JavaScript: '#f1e05a',
@@ -60,8 +69,15 @@ export function GitHubActivity() {
                   href={r.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group card flex h-full flex-col p-5 transition duration-300 hover:border-brand/30 hover:shadow-lift"
+                  className="group card glass-card flex h-full flex-col p-5 transition duration-300 hover:border-brand/30 hover:shadow-lift"
                 >
+                  {/* Hover: a language-coloured glow swirls behind frosted glass, and a light streak sweeps across */}
+                  <span aria-hidden="true" className="glass-glow">
+                    <span style={{ background: (GLOW[r.language ?? ''] ?? DEFAULT_GLOW)[0] }} />
+                    <span style={{ background: (GLOW[r.language ?? ''] ?? DEFAULT_GLOW)[1] }} />
+                  </span>
+                  <span aria-hidden="true" className="glass-frost" />
+                  <span aria-hidden="true" className="glass-shine" />
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-mono text-[0.9rem] font-semibold break-all text-ink group-hover:text-brand">{r.name}</h3>
                     <ArrowUpRight size={16} className="shrink-0 text-subtle transition group-hover:text-brand" aria-hidden="true" />

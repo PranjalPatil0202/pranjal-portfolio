@@ -115,3 +115,24 @@ html.lenis, html.lenis body { height: auto; }
 /* 3D helpers */
 .preserve-3d { transform-style: preserve-3d; }
 .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* ---------- GitHub cards: frosted glass on hover ---------- */
+.glass-card { position: relative; overflow: hidden; isolation: isolate; background: transparent; }
+.glass-glow { position: absolute; inset: -25%; z-index: -2; opacity: 0; filter: blur(26px) saturate(1.3); transition: opacity 0.5s;
+  animation: glass-swirl 8s linear infinite; animation-play-state: paused; }
+.glass-glow > span { position: absolute; width: 70%; height: 70%; border-radius: 50%; }
+.glass-glow > span:first-child { top: 10%; left: 8%; }
+.glass-glow > span:last-child { bottom: 8%; right: 6%; }
+.glass-frost { position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / 1); transition: background-color 0.5s; }
+.glass-shine { position: absolute; top: -20%; bottom: -20%; left: -60%; width: 45%; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.9), transparent); transform: translateX(0) skewX(-20deg); }
+.glass-card:hover .glass-glow, .glass-card:focus-visible .glass-glow { opacity: 1; animation-play-state: running; }
+.glass-card:hover .glass-frost, .glass-card:focus-visible .glass-frost { background: rgb(255 255 255 / 0.5); }
+.glass-card:hover .glass-shine, .glass-card:focus-visible .glass-shine { transform: translateX(420%) skewX(-20deg); transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.glass-card > :not(.glass-glow, .glass-frost, .glass-shine) { position: relative; z-index: 1; }
+@keyframes glass-swirl { to { transform: rotate(360deg); } }
+/* Touch screens have no hover: keep a faint glow visible */
+@media (hover: none) {
+  .glass-glow { opacity: 0.45; }
+  .glass-frost { background: rgb(255 255 255 / 0.7); }
+}
