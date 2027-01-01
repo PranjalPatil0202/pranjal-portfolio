@@ -162,6 +162,9 @@ export default function Companion() {
         camera={{ position: [0, 0, CAM_Z], fov: FOV }}
         gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
         frameloop={running ? 'always' : 'never'}
+        // Listen for the pointer on the whole page, and never block clicks on the content below
+        eventSource={document.body}
+        style={{ pointerEvents: 'none' }}
       >
         <ambientLight intensity={0.35} />
         <hemisphereLight args={['#ffffff', '#1e3a8a', 0.8]} />

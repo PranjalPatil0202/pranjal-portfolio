@@ -102,6 +102,9 @@ export default function HeroScene({ reduced, progress }: { reduced: boolean; pro
         camera={{ position: [0, 0, 7.4], fov: 42 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
         frameloop={reduced ? 'demand' : visible ? 'always' : 'never'}
+        // Listen for the pointer on the whole page, and never block clicks on the content below
+        eventSource={document.body}
+        style={{ pointerEvents: 'none' }}
       >
         <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.5)} flipflops={3} onFallback={() => setDpr(1)} />
         <ambientLight intensity={0.35} />
