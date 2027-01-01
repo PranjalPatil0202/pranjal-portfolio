@@ -94,7 +94,7 @@ export function Projects() {
   const open = projects.find((p) => p.id === openId) ?? null
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="pt-24 sm:pt-28">
+    <section id="projects" aria-labelledby="projects-title" className="pt-24 pb-20 sm:pt-28 sm:pb-24">
       <div className="container-page pb-12">
         <SectionHeading
           id="projects-title"
@@ -176,13 +176,14 @@ function Stage({ project, index, dir, pinned, reduced, onPrev, onNext, onSwipe, 
   const t = reduced ? { duration: 0 } : undefined
 
   return (
+    <div className={`container-page ${pinned ? 'h-full pt-[84px] pb-5' : 'pb-4'}`}>
     <div
       role="group"
       aria-roledescription="carousel"
       aria-label="Featured projects"
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
-      className={`relative isolate overflow-hidden ${pinned ? 'h-full' : 'min-h-[760px] touch-pan-y'}`}
+      className={`relative isolate overflow-hidden rounded-[2rem] border border-line shadow-lift ${pinned ? 'h-full' : 'touch-pan-y'}`}
       style={{ color: fg, transition: 'color .5s' }}
     >
       {/* Colour wipe: the new colour opens as a circle from the side you moved towards */}
@@ -208,7 +209,7 @@ function Stage({ project, index, dir, pinned, reduced, onPrev, onNext, onSwipe, 
         <motion.p
           key={project.id + '-word'}
           aria-hidden="true"
-          className="pointer-events-none absolute right-[-2vw] bottom-[6%] -z-10 font-display text-[19vw] leading-none font-extrabold tracking-[-0.05em] whitespace-nowrap opacity-[0.07] lg:bottom-[9%] lg:text-[13vw]"
+          className="pointer-events-none absolute right-[-1vw] bottom-[6%] -z-10 font-display text-[19vw] leading-none font-extrabold tracking-[-0.05em] whitespace-nowrap opacity-[0.07] lg:bottom-[10%] lg:text-[11vw]"
           initial={{ x: reduced ? 0 : dir * 120, opacity: 0 }}
           animate={{ x: 0, opacity: 0.07 }}
           exit={{ x: reduced ? 0 : -dir * 80, opacity: 0 }}
@@ -218,7 +219,7 @@ function Stage({ project, index, dir, pinned, reduced, onPrev, onNext, onSwipe, 
         </motion.p>
       </AnimatePresence>
 
-      <div className={`container-page relative flex h-full flex-col ${pinned ? 'pt-24 pb-8' : 'py-14'}`}>
+      <div className={`relative flex h-full flex-col px-5 sm:px-10 lg:px-12 ${pinned ? 'pt-9 pb-6' : 'py-10'}`}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={project.id}
@@ -230,13 +231,14 @@ function Stage({ project, index, dir, pinned, reduced, onPrev, onNext, onSwipe, 
             <div>
               <motion.p
                 variants={fade(reduced, 0.35)}
-                className="font-mono text-[0.74rem] tracking-[0.16em] uppercase"
-                style={{ color: fgSoft }}
+                className="inline-flex items-center gap-2 font-mono text-[0.72rem] font-medium tracking-[0.16em] uppercase"
+                style={{ color: dark ? project.theme.accent : '#2563eb' }}
               >
+                <span className="h-px w-6 bg-current" aria-hidden="true" />
                 {project.index} — {project.category}
               </motion.p>
 
-              <h3 className="mt-5 font-display text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.03em] !text-inherit sm:text-[3.4rem] xl:text-[4.2rem]">
+              <h3 className="mt-5 font-display text-[2.4rem] leading-[1.02] font-extrabold tracking-[-0.03em] !text-inherit sm:text-[3.2rem] xl:text-[3.7rem]">
                 <Line reduced={reduced} delay={0.05}>
                   {project.name}
                 </Line>
@@ -354,6 +356,7 @@ function Stage({ project, index, dir, pinned, reduced, onPrev, onNext, onSwipe, 
           </div>
         </div>
       </div>
+    </div>
     </div>
   )
 }

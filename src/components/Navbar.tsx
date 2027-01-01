@@ -16,8 +16,8 @@ const NAV = [
 ] as const
 
 // Every observed section in page order. Sub-sections map to a nav item.
-const OBSERVED = ['home', 'about', 'skills', 'experience', 'projects', 'achievements', 'certifications', 'github', 'finale', 'contact'] as const
-const ALIAS: Record<string, string> = { certifications: 'achievements', github: 'achievements', finale: 'contact' }
+const OBSERVED = ['home', 'about', 'skills', 'experience', 'projects', 'achievements', 'certifications', 'github', 'contact'] as const
+const ALIAS: Record<string, string> = { certifications: 'achievements', github: 'achievements' }
 
 export function Navbar() {
   const raw = useActiveSection(OBSERVED)

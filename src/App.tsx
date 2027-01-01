@@ -9,13 +9,9 @@ import { Achievements } from './components/Achievements'
 import { Certifications } from './components/Certifications'
 import { GitHubActivity } from './components/GitHubActivity'
 import { Contact } from './components/Contact'
-import { Finale } from './components/Finale'
 import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/fx/ScrollProgress'
-import { Marquee } from './components/fx/Marquee'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
-
-const STACK = ['Python', 'FastAPI', 'React', 'Node.js', 'Django', 'PostgreSQL', 'MongoDB', 'Docker', 'NLP', 'LLMs']
 
 export default function App() {
   useSmoothScroll()
@@ -26,9 +22,6 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
-        <div className="border-y border-line bg-white">
-          <Marquee items={STACK} />
-        </div>
         <About />
         <Skills />
         <Experience />
@@ -36,7 +29,6 @@ export default function App() {
         <Achievements />
         <Certifications />
         <GitHubActivity />
-        <Finale />
         <Contact />
       </main>
       <Footer />
