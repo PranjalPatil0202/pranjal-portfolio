@@ -14,14 +14,14 @@ interface Repo {
   pushedAt: string
 }
 
-// Two colours per language for the glow behind the frosted glass on hover
+// Two soft pastel tints per language for the glow behind the frosted glass on hover
 const GLOW: Record<string, [string, string]> = {
-  Python: ['#3776ab', '#ffd43b'],
-  JavaScript: ['#f7df1e', '#f59e0b'],
-  TypeScript: ['#3178c6', '#60a5fa'],
-  Java: ['#b07219', '#f89820'],
+  Python: ['#bfdbfe', '#fde68a'],
+  JavaScript: ['#fef08a', '#fed7aa'],
+  TypeScript: ['#bfdbfe', '#c7d2fe'],
+  Java: ['#fed7aa', '#fde68a'],
 }
-const DEFAULT_GLOW: [string, string] = ['#2563eb', '#06b6d4']
+const DEFAULT_GLOW: [string, string] = ['#bfdbfe', '#a5f3fc']
 
 const LANG_COLOR: Record<string, string> = {
   Python: '#3572A5',
