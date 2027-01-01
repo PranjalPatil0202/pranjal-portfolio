@@ -107,7 +107,7 @@ export default function HeroScene({ reduced }: { reduced: boolean }) {
           <Lightformer form="ring" intensity={2} color="#93c5fd" position={[4, 1, 2]} scale={2} />
         </Environment>
         <Rig>
-          <group position={[0.35, 0.45, 0]}>
+          <group position={[1.5, 2.0, -0.6]} scale={0.62}>
           <Float speed={reduced ? 0 : 1.6} rotationIntensity={0.4} floatIntensity={0.8}>
             <mesh>
               <icosahedronGeometry args={[1.25, small ? 24 : 48]} />
@@ -124,15 +124,15 @@ export default function HeroScene({ reduced }: { reduced: boolean }) {
             </mesh>
           </Float>
           </group>
-          <Network count={small ? 90 : 150} radius={2.2} />
+          <Network count={small ? 90 : 160} radius={2.2} />
           <Float speed={reduced ? 0 : 2.2} floatIntensity={1.4}>
-            <mesh position={[1.9, 1.35, 0.6]} rotation={[0.6, 0.3, 0]}>
+            <mesh position={[1.55, -1.75, 0.6]} rotation={[0.6, 0.3, 0]}>
               <torusGeometry args={[0.26, 0.09, 24, 64]} />
               <meshStandardMaterial color="#06b6d4" roughness={0.25} metalness={0.2} />
             </mesh>
           </Float>
           <Float speed={reduced ? 0 : 1.8} floatIntensity={1.2}>
-            <mesh position={[-1.85, 1.5, 0.3]} rotation={[0.4, 0.8, 0]}>
+            <mesh position={[-1.7, 1.75, 0.3]} rotation={[0.4, 0.8, 0]}>
               <boxGeometry args={[0.38, 0.38, 0.38]} />
               <meshStandardMaterial color="#93c5fd" roughness={0.3} metalness={0.1} />
             </mesh>

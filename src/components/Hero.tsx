@@ -6,7 +6,6 @@ import { Button } from './ui/Button'
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
 import { WordReveal } from './fx/WordReveal'
 import { Magnetic } from './fx/Magnetic'
-import { Tilt } from './fx/Tilt'
 
 // The 3D scene loads in its own chunk, after the text has painted.
 const HeroScene = lazy(() => import('./three/HeroScene'))
@@ -67,7 +66,7 @@ export function Hero() {
       />
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgb(59_130_246/0.16),transparent_65%)]" />
 
-      <div className="container-page relative grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6">
+      <div className="container-page relative grid items-center gap-16 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
         <div className="relative z-10">
           <motion.p {...item(0)} className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white/80 px-3 py-1 text-[0.82rem] font-medium text-brand backdrop-blur">
             <span className="relative flex h-2 w-2">
@@ -159,14 +158,14 @@ export function Hero() {
           </motion.ul>
         </div>
 
-        {/* 3D scene + portrait */}
+        {/* Portrait (same as the original design), with the 3D scene behind it */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.1, ease }}
-          className="relative mx-auto aspect-[1/1.05] w-full max-w-[520px] lg:mr-0"
+          transition={{ duration: 0.8, delay: 0.15, ease }}
+          className="relative mx-auto w-full max-w-[360px] sm:max-w-[400px] lg:mx-0 lg:ml-auto"
         >
-          <div className="absolute -inset-[8%]">
+          <div className="pointer-events-none absolute -inset-x-[34%] -inset-y-[30%]">
             <SceneBoundary>
               <Suspense fallback={<SceneFallback />}>
                 <HeroScene reduced={reduced} />
@@ -174,32 +173,27 @@ export function Hero() {
             </SceneBoundary>
           </div>
 
-          <Tilt className="absolute bottom-[4%] left-[6%] w-[52%] sm:left-[8%]" max={10}>
-            <div className="overflow-hidden rounded-[1.6rem] border-[5px] border-white bg-surface shadow-lift">
-              <img
-                src={asset(personal.photo.large)}
-                srcSet={`${asset(personal.photo.small)} 480w, ${asset(personal.photo.large)} 800w`}
-                sizes="(min-width: 1024px) 270px, 50vw"
-                width={800}
-                height={1000}
-                alt={personal.photo.alt}
-                fetchPriority="high"
-                decoding="async"
-                className="aspect-[4/5] w-full object-cover object-[50%_25%]"
-              />
-            </div>
-          </Tilt>
+          <div aria-hidden="true" className="absolute -inset-4 rounded-[2.2rem] bg-gradient-to-br from-brand/15 via-surface to-accent/15" />
+          <div aria-hidden="true" className="absolute -inset-4 rounded-[2.2rem] border border-brand/10" />
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-surface shadow-lift">
+            <img
+              src={asset(personal.photo.large)}
+              srcSet={`${asset(personal.photo.small)} 480w, ${asset(personal.photo.large)} 800w`}
+              sizes="(min-width: 640px) 400px, 360px"
+              width={800}
+              height={1000}
+              alt={personal.photo.alt}
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-[4/5] w-full object-cover object-[50%_25%]"
+            />
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9, ease }}
-            className="absolute right-[2%] bottom-[14%] rounded-2xl border border-line bg-white/90 px-4 py-3 shadow-soft backdrop-blur"
-          >
-            <p className="font-mono text-[0.66rem] tracking-[0.14em] text-subtle uppercase">Currently</p>
-            <p className="mt-0.5 text-[0.88rem] font-semibold text-ink">Working on Call For Naukri</p>
-            <p className="text-[0.78rem] text-muted">React · Node.js · FastAPI</p>
-          </motion.div>
+          <div className="absolute -bottom-6 left-1/2 w-[86%] -translate-x-1/2 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-soft sm:left-auto sm:-right-6 sm:w-auto sm:translate-x-0">
+            <p className="font-mono text-[0.68rem] tracking-[0.14em] text-subtle uppercase">Currently</p>
+            <p className="mt-0.5 text-[0.9rem] font-semibold text-ink">Working on Call For Naukri</p>
+            <p className="text-[0.8rem] text-muted">React · Node.js · FastAPI</p>
+          </div>
         </motion.div>
       </div>
     </section>
