@@ -2,7 +2,11 @@
 
 Personal portfolio of **Pranjal Nandu Patil**: Software Engineer | Full-Stack Developer | AI/ML Enthusiast.
 
-A static single-page site built with React 19, TypeScript, Vite, Tailwind CSS v4, Motion (Framer Motion) and Lucide icons.
+A static single-page site built with React 19, TypeScript, Vite, Tailwind CSS v4, Motion (Framer Motion), Lucide icons,
+three.js via React Three Fiber (the 3D hero) and Lenis (smooth scrolling).
+
+The 3D hero loads in its own chunk after the page text, pauses when it scrolls off screen, stays still for
+visitors who prefer reduced motion, and falls back to a CSS shape if WebGL is unavailable.
 
 ## Quick start
 
@@ -23,7 +27,7 @@ All text lives in `src/data/`, separate from the components:
 | File | What it holds |
 | --- | --- |
 | `personal.ts` | Name, email, photo, education, social links |
-| `skills.ts` | Skill categories |
+| `skills.ts` | Skill categories, plus `skillEvidence`: which projects use each skill |
 | `experience.ts` | Internship timeline |
 | `projects.ts` | The three project case studies and their links |
 | `achievements.ts` | Achievements |

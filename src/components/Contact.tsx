@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { personal, socials } from '../data/personal'
 import { Reveal } from './ui/Reveal'
+import { WordReveal } from './fx/WordReveal'
 import { Button } from './ui/Button'
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
 
@@ -34,7 +35,7 @@ export function Contact() {
                 Contact
               </p>
               <h2 id="contact-title" className="mt-4 text-[2.3rem] leading-[1.05] font-extrabold !text-white sm:text-[3.2rem]">
-                Let&rsquo;s Build Something Meaningful.
+                <WordReveal text="Let’s Build Something Meaningful." />
               </h2>
               <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-white/70">
                 I&rsquo;m always interested in connecting with developers, engineers, recruiters and people working on

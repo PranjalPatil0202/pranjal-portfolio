@@ -1,6 +1,7 @@
 import { CheckCircle2, Building2, ShieldCheck, UserRound } from 'lucide-react'
 import type { Project } from '../data/types'
 import { Reveal } from './ui/Reveal'
+import { Tilt } from './fx/Tilt'
 import { DashboardMockup } from './visuals/DashboardMockup'
 import { MatchingPipeline } from './visuals/MatchingPipeline'
 import { IllustrationNote, ProjectLinks } from './ProjectLinks'
@@ -54,7 +55,9 @@ export function ProjectShowcase({ project }: { project: Project }) {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <DashboardMockup />
+          <Tilt max={7} className="rounded-2xl">
+            <DashboardMockup />
+          </Tilt>
           <IllustrationNote />
         </Reveal>
       </div>

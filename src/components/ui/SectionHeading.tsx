@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Reveal } from './Reveal'
+import { WordReveal } from '../fx/WordReveal'
 
 interface Props {
   eyebrow: string
@@ -18,7 +19,7 @@ export function SectionHeading({ eyebrow, title, description, id, align = 'left'
         {eyebrow}
       </p>
       <h2 id={id} className="mt-4 text-[2rem] leading-[1.1] font-bold sm:text-[2.6rem]">
-        {title}
+        {typeof title === 'string' ? <WordReveal text={title} /> : title}
       </h2>
       {description && <p className="mt-4 text-[1.05rem] leading-relaxed text-muted">{description}</p>}
     </Reveal>

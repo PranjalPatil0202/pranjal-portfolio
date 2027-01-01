@@ -25,5 +25,7 @@ function siteUrl(): Plugin {
 
 export default defineConfig({
   base: './',
+  // The lazy-loaded 3D chunk (three.js) is large by nature; it loads after first paint.
+  build: { chunkSizeWarningLimit: 1100 },
   plugins: [react(), tailwindcss(), siteUrl()],
 })

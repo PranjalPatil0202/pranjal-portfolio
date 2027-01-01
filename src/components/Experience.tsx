@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { motion, useScroll, useSpring } from 'motion/react'
 import { Briefcase, MapPin, ShieldCheck } from 'lucide-react'
 import { experience } from '../data/experience'
 import { SectionHeading } from './ui/SectionHeading'
@@ -6,6 +8,9 @@ import { Reveal } from './ui/Reveal'
 const ICONS = [Briefcase, ShieldCheck]
 
 export function Experience() {
+  const listRef = useRef<HTMLOListElement>(null)
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 75%', 'end 60%'] })
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
   return (
     <section id="experience" aria-labelledby="experience-title" className="border-t border-line bg-bg-soft py-24 sm:py-28">
       <div className="container-page">
@@ -16,7 +21,11 @@ export function Experience() {
           description="Hands-on work on a production hiring platform, plus a cloud security virtual internship."
         />
 
-        <ol className="relative mt-14 space-y-6 before:absolute before:top-2 before:bottom-2 before:left-[21px] before:w-px before:bg-gradient-to-b before:from-brand before:via-brand/30 before:to-transparent sm:before:left-[23px]">
+        <ol ref={listRef} className="relative mt-14 space-y-6">
+          {/* Track + line that draws itself as you scroll */}
+          <li aria-hidden="true" className="absolute top-2 bottom-2 left-[21px] w-px bg-line sm:left-[23px]">
+            <motion.div style={{ scaleY }} className="h-full w-full origin-top bg-gradient-to-b from-brand via-brand-2 to-accent" />
+          </li>
           {experience.map((exp, i) => {
             const Icon = ICONS[i] ?? Briefcase
             const isCurrent = exp.period.includes('Present')

@@ -1,5 +1,6 @@
-import { useId, useState, type ReactNode } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { useId, useRef, useState, type ReactNode } from 'react'
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
+import { Tilt } from './fx/Tilt'
 import { ChevronDown } from 'lucide-react'
 import type { Project } from '../data/types'
 import { Reveal } from './ui/Reveal'
@@ -16,12 +17,19 @@ interface Props {
 export function ProjectCard({ project, visual, reverse = false, accent }: Props) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
+  const visualRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: visualRef, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [40, -40])
 
   return (
     <article id={project.id} aria-labelledby={`${project.id}-title`} className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
       <Reveal className={reverse ? 'lg:order-2' : ''}>
-        <div className={`rounded-[1.75rem] p-3 sm:p-5 ${accent === 'ink' ? 'bg-ink/[0.03]' : 'bg-surface/70'}`}>
-          {visual}
+        <div ref={visualRef} className={`rounded-[1.75rem] p-3 sm:p-5 ${accent === 'ink' ? 'bg-ink/[0.03]' : 'bg-surface/70'}`}>
+          <motion.div style={{ y }}>
+            <Tilt max={6} className="rounded-2xl">
+              {visual}
+            </Tilt>
+          </motion.div>
         </div>
         <IllustrationNote />
       </Reveal>

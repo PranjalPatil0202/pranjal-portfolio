@@ -25,3 +25,31 @@ export const skills: SkillCategory[] = [
     skills: ['Git', 'GitHub', 'Postman', 'Render', 'Vercel', 'DSA', 'OOP', 'DBMS', 'REST APIs'],
   },
 ]
+
+/**
+ * Which projects actually use each skill (from the resume and the project repos).
+ * Keys must match skill names above; values are project ids from projects.ts.
+ * Skills without verified project use are left out and shown without a link.
+ */
+export const skillEvidence: Record<string, string[]> = {
+  Python: ['call-for-naukri', 'resumeiq', 'toxicshield'],
+  JavaScript: ['call-for-naukri', 'resumeiq', 'toxicshield'],
+  'React.js': ['call-for-naukri', 'resumeiq', 'toxicshield'],
+  Vite: ['call-for-naukri', 'resumeiq', 'toxicshield'],
+  FastAPI: ['call-for-naukri', 'toxicshield'],
+  Django: ['resumeiq'],
+  'Node.js': ['call-for-naukri'],
+  'Express.js': ['call-for-naukri'],
+  Prisma: ['call-for-naukri'],
+  'JWT Authentication': ['call-for-naukri', 'resumeiq', 'toxicshield'],
+  PostgreSQL: ['call-for-naukri'],
+  MongoDB: ['toxicshield'],
+  Docker: ['toxicshield'],
+  'Machine Learning': ['resumeiq', 'toxicshield'],
+  NLP: ['resumeiq', 'toxicshield'],
+  'Scikit-learn': ['resumeiq'],
+  'LLM Integration (Ollama)': ['call-for-naukri'],
+  Postman: ['call-for-naukri'],
+  Vercel: ['resumeiq', 'toxicshield'],
+  'REST APIs': ['call-for-naukri', 'resumeiq', 'toxicshield'],
+}
