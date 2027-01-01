@@ -7,6 +7,7 @@ import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
 import { WordReveal } from './fx/WordReveal'
 import { Magnetic } from './fx/Magnetic'
 import { Slot } from './fx/Slot'
+import { INTRO_DELAY } from '../lib/intro'
 
 // The 3D scene loads in its own chunk, after the text has painted.
 const HeroScene = lazy(() => import('./three/HeroScene'))
@@ -15,7 +16,7 @@ const ease = [0.22, 1, 0.36, 1] as const
 const item = (delay: number) => ({
   initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay, ease },
+  transition: { duration: 0.6, delay: delay + INTRO_DELAY, ease },
 })
 
 /** Soft CSS stand-in shown while the 3D chunk loads, or if WebGL is unavailable. */
@@ -91,7 +92,7 @@ export function Hero() {
           <h1 id="hero-title" className="mt-3 text-[2.5rem] leading-[1.04] font-extrabold tracking-[-0.03em] sm:text-[3.4rem] lg:text-[4.1rem]">
             <WordReveal
               onMount
-              delay={0.1}
+              delay={0.1 + INTRO_DELAY}
               text={HEADLINE}
               wordClass={(i) =>
                 i >= 3 ? 'bg-gradient-to-r from-brand via-brand-2 to-accent bg-clip-text text-transparent' : undefined
@@ -170,7 +171,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.15, ease }}
+          transition={{ duration: 0.8, delay: 0.15 + INTRO_DELAY, ease }}
           className="relative mx-auto w-full max-w-[360px] sm:max-w-[400px] lg:mx-0 lg:ml-auto"
         >
           <motion.div className="relative" style={reduced ? undefined : { y: photoY, scale: photoScale, rotate: photoRotate }}>

@@ -12,6 +12,7 @@ import { GitHubActivity } from './components/GitHubActivity'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/fx/ScrollProgress'
+import { Preloader } from './components/fx/Preloader'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
 // The traveling 3D shape loads in its own chunk after the page has painted
@@ -34,6 +35,7 @@ export default function App() {
   return (
     // reducedMotion="user" disables transform animations for people who prefer reduced motion
     <MotionConfig reducedMotion="user">
+      <Preloader />
       <ScrollProgress />
       {!reduced && (
         <Quiet>
