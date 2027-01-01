@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment, Float, Lightformer, MeshDistortMaterial } from '@react-three/drei'
 import * as THREE from 'three'
+import type { MotionValue } from 'motion/react'
 
 /**
  * Hero 3D scene: a glossy blue "core" inside a slowly turning network shell
@@ -62,19 +63,23 @@ function Network({ count, radius }: { count: number; radius: number }) {
   )
 }
 
-function Rig({ children }: { children: ReactNode }) {
+function Rig({ children, progress }: { children: ReactNode; progress?: MotionValue<number> }) {
   const ref = useRef<THREE.Group>(null)
   useFrame(({ pointer }, dt) => {
     const g = ref.current
     if (!g) return
+    const p = progress?.get() ?? 0
     const k = 1 - Math.exp(-dt * 3)
-    g.rotation.y += (pointer.x * 0.45 - g.rotation.y) * k
-    g.rotation.x += (-pointer.y * 0.3 - g.rotation.x) * k
+    // Pointer lean, plus a spin and zoom driven by scrolling out of the hero
+    g.rotation.y += (pointer.x * 0.45 + p * Math.PI * 1.2 - g.rotation.y) * k
+    g.rotation.x += (-pointer.y * 0.3 + p * 0.5 - g.rotation.x) * k
+    const sc = 1 + p * 0.55
+    g.scale.setScalar(g.scale.x + (sc - g.scale.x) * k)
   })
   return <group ref={ref}>{children}</group>
 }
 
-export default function HeroScene({ reduced }: { reduced: boolean }) {
+export default function HeroScene({ reduced, progress }: { reduced: boolean; progress?: MotionValue<number> }) {
   const wrap = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(true)
   const [small] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640)
@@ -106,7 +111,7 @@ export default function HeroScene({ reduced }: { reduced: boolean }) {
           <Lightformer form="rect" intensity={1.5} color="#bae6fd" position={[-5, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
           <Lightformer form="ring" intensity={2} color="#93c5fd" position={[4, 1, 2]} scale={2} />
         </Environment>
-        <Rig>
+        <Rig progress={reduced ? undefined : progress}>
           <group position={[1.5, 2.0, -0.6]} scale={0.62}>
           <Float speed={reduced ? 0 : 1.6} rotationIntensity={0.4} floatIntensity={0.8}>
             <mesh>

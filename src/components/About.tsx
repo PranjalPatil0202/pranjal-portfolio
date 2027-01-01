@@ -1,6 +1,7 @@
 import { GraduationCap } from 'lucide-react'
 import { personal } from '../data/personal'
 import { Reveal } from './ui/Reveal'
+import { CountUp } from './fx/CountUp'
 
 const FOCUS = [
   { k: 'Full-stack', v: 'React interfaces backed by Node.js, Django and FastAPI services.' },
@@ -58,7 +59,9 @@ export function About() {
           <Reveal delay={0.05}>
             <p className="font-display text-[1.45rem] leading-snug font-semibold text-ink sm:text-[1.7rem]">
               I&rsquo;m a Computer Science Engineering student at PCET&rsquo;s Pimpri Chinchwad University with a{' '}
-              <span className="text-brand">CGPA of 9.1</span>, and a Python and full-stack developer who likes turning
+              <span className="text-brand">
+                CGPA of <CountUp to={9.1} decimals={1} />
+              </span>, and a Python and full-stack developer who likes turning
               ideas into working, production-minded software.
             </p>
             <div className="mt-6 space-y-4 text-[1.04rem] leading-relaxed text-muted">

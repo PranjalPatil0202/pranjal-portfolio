@@ -4,6 +4,7 @@ import { ProjectShowcase } from './ProjectShowcase'
 import { ProjectCard } from './ProjectCard'
 import { ResumeVisual } from './visuals/ResumeVisual'
 import { ModerationVisual } from './visuals/ModerationVisual'
+import { StackedCards } from './fx/StackedCards'
 
 export function Projects() {
   const [flagship, resumeiq, toxicshield] = projects
@@ -35,12 +36,17 @@ export function Projects() {
         </div>
 
         <div className="mt-14">
-          <ProjectShowcase project={flagship} />
-        </div>
-
-        <div className="mt-24 space-y-24 sm:mt-28 sm:space-y-28">
-          <ProjectCard project={resumeiq} visual={<ResumeVisual />} accent="brand" />
-          <ProjectCard project={toxicshield} visual={<ModerationVisual />} accent="ink" reverse />
+          <StackedCards
+            items={[
+              <ProjectShowcase key="cfn" project={flagship} />,
+              <div key="riq" className="rounded-[2rem] border border-line bg-white p-5 shadow-soft sm:p-10 lg:p-12">
+                <ProjectCard project={resumeiq} visual={<ResumeVisual />} accent="brand" />
+              </div>,
+              <div key="ts" className="rounded-[2rem] border border-line bg-white p-5 shadow-soft sm:p-10 lg:p-12">
+                <ProjectCard project={toxicshield} visual={<ModerationVisual />} accent="ink" reverse />
+              </div>,
+            ]}
+          />
         </div>
       </div>
     </section>

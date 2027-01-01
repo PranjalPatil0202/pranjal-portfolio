@@ -55,6 +55,8 @@ export interface Certification {
 
 export interface Achievement {
   title: string
+  /** Optional number to count up to, shown large above the title */
+  count?: { to: number; suffix?: string; label: string }
   detail: string
   icon: LucideIcon
 }

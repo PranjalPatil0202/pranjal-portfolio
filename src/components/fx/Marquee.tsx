@@ -1,10 +1,47 @@
+import { useRef } from 'react'
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from 'motion/react'
+
 interface Props {
   items: string[]
-  reverse?: boolean
+  /** Base speed in % of one row per second */
+  speed?: number
 }
 
-/** Infinite scrolling strip. Decorative duplicate is hidden from screen readers; stops under reduced motion. */
-export function Marquee({ items, reverse = false }: Props) {
+const wrap = (min: number, max: number, v: number) => {
+  const r = max - min
+  return ((((v - min) % r) + r) % r) + min
+}
+
+/**
+ * Infinite strip that speeds up with scroll velocity and flips direction when you scroll up.
+ * The duplicate row is hidden from screen readers; still under reduced motion.
+ */
+export function Marquee({ items, speed = 2.2 }: Props) {
+  const reduced = useReducedMotion()
+  const base = useMotionValue(0)
+  const { scrollY } = useScroll()
+  const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 })
+  const factor = useTransform(velocity, [-2000, 0, 2000], [-5, 0, 5], { clamp: false })
+  const dir = useRef(1)
+  const x = useTransform(base, (v) => `${wrap(-50, 0, v)}%`)
+
+  useAnimationFrame((_, delta) => {
+    if (reduced) return
+    const f = factor.get()
+    if (f < 0) dir.current = -1
+    else if (f > 0) dir.current = 1
+    base.set(base.get() - dir.current * (speed * (delta / 1000)) * (1 + Math.abs(f)))
+  })
+
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
       {items.map((t, i) => (
@@ -23,12 +60,13 @@ export function Marquee({ items, reverse = false }: Props) {
       ))}
     </ul>
   )
+
   return (
-    <div className="group relative flex overflow-hidden py-6 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-      <div className={`marquee flex ${reverse ? 'marquee-reverse' : ''} group-hover:[animation-play-state:paused]`}>
+    <div className="relative flex overflow-hidden py-6 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+      <motion.div className="flex w-max" style={{ x }}>
         {row(false)}
         {row(true)}
-      </div>
+      </motion.div>
     </div>
   )
 }

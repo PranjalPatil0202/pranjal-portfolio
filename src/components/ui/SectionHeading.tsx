@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Reveal } from './Reveal'
 import { WordReveal } from '../fx/WordReveal'
+import { ScrambleText } from '../fx/ScrambleText'
 
 interface Props {
   eyebrow: string
@@ -16,7 +17,7 @@ export function SectionHeading({ eyebrow, title, description, id, align = 'left'
     <Reveal className={center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
       <p className="eyebrow">
         <span className="h-px w-6 bg-brand" aria-hidden="true" />
-        {eyebrow}
+        <ScrambleText text={eyebrow} />
       </p>
       <h2 id={id} className="mt-4 text-[2rem] leading-[1.1] font-bold sm:text-[2.6rem]">
         {typeof title === 'string' ? <WordReveal text={title} /> : title}

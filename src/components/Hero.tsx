@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useRef, type ReactNode } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowDown, FileText, Mail } from 'lucide-react'
 import { asset, personal, socials } from '../data/personal'
 import { Button } from './ui/Button'
@@ -41,6 +41,13 @@ const HEADLINE = 'Building Intelligent Software. Engineering Scalable Solutions.
 export function Hero() {
   const reduced = useReducedMotion() ?? false
   const sectionRef = useRef<HTMLElement>(null)
+  // 0 at the top of the page, 1 once the hero has scrolled out of view
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -90])
+  const textOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25])
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, -130])
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 0.88])
+  const photoRotate = useTransform(scrollYProgress, [0, 1], [0, -4])
 
   // Cursor spotlight over the dot grid (CSS variables, no re-render)
   const onMove = (e: React.PointerEvent) => {
@@ -67,7 +74,7 @@ export function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgb(59_130_246/0.16),transparent_65%)]" />
 
       <div className="container-page relative grid items-center gap-16 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
-        <div className="relative z-10">
+        <motion.div className="relative z-10" style={reduced ? undefined : { y: textY, opacity: textOpacity }}>
           <motion.p {...item(0)} className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white/80 px-3 py-1 text-[0.82rem] font-medium text-brand backdrop-blur">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand/40 motion-reduce:hidden" />
@@ -156,7 +163,7 @@ export function Hero() {
               </a>
             </li>
           </motion.ul>
-        </div>
+        </motion.div>
 
         {/* Portrait (same as the original design), with the 3D scene behind it */}
         <motion.div
@@ -165,10 +172,11 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.15, ease }}
           className="relative mx-auto w-full max-w-[360px] sm:max-w-[400px] lg:mx-0 lg:ml-auto"
         >
+          <motion.div className="relative" style={reduced ? undefined : { y: photoY, scale: photoScale, rotate: photoRotate }}>
           <div className="pointer-events-none absolute -inset-x-[34%] -inset-y-[30%]">
             <SceneBoundary>
               <Suspense fallback={<SceneFallback />}>
-                <HeroScene reduced={reduced} />
+                <HeroScene reduced={reduced} progress={scrollYProgress} />
               </Suspense>
             </SceneBoundary>
           </div>
@@ -194,6 +202,7 @@ export function Hero() {
             <p className="mt-0.5 text-[0.9rem] font-semibold text-ink">Working on Call For Naukri</p>
             <p className="text-[0.8rem] text-muted">React · Node.js · FastAPI</p>
           </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

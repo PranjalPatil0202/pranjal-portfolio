@@ -1,6 +1,7 @@
 import { achievements } from '../data/achievements'
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
+import { CountUp } from './fx/CountUp'
 
 export function Achievements() {
   return (
@@ -19,7 +20,16 @@ export function Achievements() {
                     </span>
                     <span className="font-mono text-[0.72rem] text-subtle">0{i + 1}</span>
                   </div>
-                  <h3 className="mt-5 text-[1.05rem] font-bold">{a.title}</h3>
+                  {a.count ? (
+                    <h3 className="mt-5">
+                      <span className="block font-display text-[2.4rem] leading-none font-extrabold tracking-tight text-brand">
+                        <CountUp to={a.count.to} suffix={a.count.suffix} />
+                      </span>
+                      <span className="mt-2 block text-[1.05rem] font-bold">{a.count.label}</span>
+                    </h3>
+                  ) : (
+                    <h3 className="mt-5 text-[1.05rem] font-bold">{a.title}</h3>
+                  )}
                   <p className="mt-1.5 text-[0.9rem] leading-relaxed text-muted">{a.detail}</p>
                 </Reveal>
               </li>

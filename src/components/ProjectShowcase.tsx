@@ -18,7 +18,7 @@ export function ProjectShowcase({ project }: { project: Project }) {
     <article
       id={project.id}
       aria-labelledby={`${project.id}-title`}
-      className="relative overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-surface/70 via-white to-white p-5 sm:p-10 lg:p-12"
+      className="relative overflow-hidden rounded-[2rem] border border-line bg-white bg-gradient-to-b from-surface via-white to-white p-5 shadow-soft sm:p-10 lg:p-12"
     >
       <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-80 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
