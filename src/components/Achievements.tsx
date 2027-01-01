@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
 import { achievements } from '../data/achievements'
 import type { Achievement } from '../data/types'
 import { SectionHeading } from './ui/SectionHeading'
@@ -8,9 +8,9 @@ import { Tilt } from './fx/Tilt'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
 /*
- * Achievements start tucked in a "pocket". On desktop the section pins while you scroll,
- * and the cards pop up out of the pocket one by one and fan out into a row; then the
- * pocket drops away. On phones (and with reduced motion) the cards simply pop in.
+ * Achievements start tucked in a folder. On desktop, as soon as the folder scrolls into
+ * view, all four cards pop up out of it one right after another and fan out into a row
+ * above it. On phones (and with reduced motion) the cards simply pop in.
  */
 
 const N = achievements.length
@@ -41,19 +41,25 @@ function CardBody({ a, i }: { a: Achievement; i: number }) {
   )
 }
 
-function PocketCard({ a, i, p, cardW, rise }: { a: Achievement; i: number; p: MotionValue<number>; cardW: number; rise: number }) {
-  const s0 = 0.08 + i * 0.17
-  const s1 = s0 + 0.2
-  const mid = (s0 + s1) / 2
+const CARD_H = 260
+const TOP = 30 // where the fanned-out cards sit
+const POCKET_TOP = TOP + CARD_H + 44
+const POCKET_H = 200
+const STAGE_H = POCKET_TOP + POCKET_H + 10
+
+function PocketCard({ a, i, out, cardW }: { a: Achievement; i: number; out: boolean; cardW: number }) {
   const k = i - (N - 1) / 2
-  const x = useTransform(p, [s0, s1], [k * 10, k * (cardW + GAP)])
-  const y = useTransform(p, [s0, mid, s1], [rise, -40, Math.abs(k) * 16])
-  const rotate = useTransform(p, [s0, s1], [k * -5, k * 3])
-  const scale = useTransform(p, [s0, mid, s1], [0.9, 1.06, 1])
+  // inside the folder: only the top of the card peeks out
+  const rise = POCKET_TOP - TOP - 70
+  const hidden = { x: k * 10, y: rise, rotate: k * -5, scale: 0.92 }
+  const shown = { x: k * (cardW + GAP), y: [rise, -50, Math.abs(k) * 14], rotate: k * 3, scale: [0.92, 1.06, 1] }
   return (
     <motion.li
-      style={{ x, y, rotate, scale, width: cardW, marginLeft: -cardW / 2, zIndex: i + 1 }}
-      className="absolute top-[6%] left-1/2 h-[260px]"
+      initial={hidden}
+      animate={out ? shown : hidden}
+      transition={{ duration: 0.75, delay: 0.1 + i * 0.13, ease: [0.22, 1, 0.36, 1], times: [0, 0.55, 1] }}
+      style={{ width: cardW, marginLeft: -cardW / 2, zIndex: i + 1, top: TOP, height: CARD_H }}
+      className="absolute left-1/2"
     >
       <Tilt className="h-full">
         <CardBody a={a} i={i} />
@@ -62,63 +68,50 @@ function PocketCard({ a, i, p, cardW, rise }: { a: Achievement; i: number; p: Mo
   )
 }
 
-function PinnedPocket() {
-  const ref = useRef<HTMLDivElement>(null)
+/** The folder: when it scrolls into view, all four cards pop out in one go */
+function PocketStage() {
   const stage = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const p = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.6 })
-  const [box, setBox] = useState({ w: 1140, h: 560 })
+  const out = useInView(stage, { once: true, amount: 0.6 })
+  const [w, setW] = useState(1140)
   useEffect(() => {
     const el = stage.current
     if (!el) return
-    const ro = new ResizeObserver(([e]) => setBox({ w: e.contentRect.width, h: e.contentRect.height }))
+    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width))
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const cardW = Math.min(270, (box.w - GAP * (N - 1)) / N)
-  // pocket sits in the lower part of the stage; cards start with just their tops peeking out
-  const pocketTop = Math.max(300, box.h * 0.62)
-  const rise = pocketTop - box.h * 0.06 - 70
-
-  const pocketY = useTransform(p, [0.84, 0.97], [0, 220])
-  const pocketO = useTransform(p, [0.84, 0.97], [1, 0])
-  const hint = useTransform(p, [0, 0.08], [1, 0])
+  const cardW = Math.min(270, (w - GAP * (N - 1)) / N)
 
   return (
-    <div ref={ref} style={{ height: '250vh' }} className="relative">
-      <div className="sticky top-0 flex h-screen flex-col overflow-hidden pt-24 pb-6">
-        <div className="container-page relative z-[2]">
-          <SectionHeading id="achievements-title" eyebrow="Achievements" title="Milestones along the way." />
-        </div>
-        <div ref={stage} className="container-page relative z-[2] mt-6 flex-1">
-          {/* Back of the pocket (behind the cards) */}
-          <motion.div
-            aria-hidden="true"
-            style={{ top: pocketTop - 26, y: pocketY, opacity: pocketO }}
-            className="absolute left-1/2 h-10 w-[min(640px,70%)] -translate-x-1/2 rounded-t-[1.4rem] bg-brand-600/90"
-          />
-          <ul className="absolute inset-0">
-            {achievements.map((a, i) => (
-              <PocketCard key={a.title} a={a} i={i} p={p} cardW={cardW} rise={rise} />
-            ))}
-          </ul>
-          {/* Front of the pocket (in front of the cards) */}
-          <motion.div
-            aria-hidden="true"
-            style={{ top: pocketTop, y: pocketY, opacity: pocketO, zIndex: 20 }}
-            className="absolute left-1/2 h-[220px] w-[min(680px,74%)] -translate-x-1/2 overflow-hidden rounded-[1.6rem] bg-gradient-to-b from-brand-2 to-brand-600 shadow-[0_30px_60px_-30px_rgb(29_78_216/0.8)]"
-          >
-            <div className="absolute inset-2.5 rounded-[1.2rem] border-2 border-dashed border-white/30" />
-            <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white/25 to-transparent" />
-            <div className="relative flex h-full flex-col items-center justify-center text-white">
-              <p className="font-mono text-[0.72rem] tracking-[0.2em] text-white/75 uppercase">Achievements</p>
-              <p className="mt-1 font-display text-[1.6rem] font-extrabold">{String(N).padStart(2, '0')} milestones</p>
-              <motion.p style={{ opacity: hint }} className="mt-2 text-[0.85rem] text-white/80">
-                Scroll to pull them out
-              </motion.p>
-            </div>
-          </motion.div>
-        </div>
+    <div className="container-page">
+      <SectionHeading id="achievements-title" eyebrow="Achievements" title="Milestones along the way." />
+      <div ref={stage} className="relative mt-10" style={{ height: STAGE_H }}>
+        {/* Back of the folder (behind the cards) */}
+        <div
+          aria-hidden="true"
+          style={{ top: POCKET_TOP - 24 }}
+          className="absolute left-1/2 h-10 w-[min(640px,70%)] -translate-x-1/2 rounded-t-[1.4rem] bg-brand-600/90"
+        />
+        <ul className="absolute inset-0">
+          {achievements.map((a, i) => (
+            <PocketCard key={a.title} a={a} i={i} out={out} cardW={cardW} />
+          ))}
+        </ul>
+        {/* Front of the folder (in front of the cards) */}
+        <motion.div
+          aria-hidden="true"
+          animate={out ? { y: [0, 10, 0] } : { y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          style={{ top: POCKET_TOP, height: POCKET_H, zIndex: 20 }}
+          className="absolute left-1/2 w-[min(680px,74%)] -translate-x-1/2 overflow-hidden rounded-[1.6rem] bg-gradient-to-b from-brand-2 to-brand-600 shadow-[0_30px_60px_-30px_rgb(29_78_216/0.8)]"
+        >
+          <div className="absolute inset-2.5 rounded-[1.2rem] border-2 border-dashed border-white/30" />
+          <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white/25 to-transparent" />
+          <div className="relative flex h-full flex-col items-center justify-center text-white">
+            <p className="font-mono text-[0.72rem] tracking-[0.2em] text-white/75 uppercase">Achievements</p>
+            <p className="mt-1 font-display text-[1.5rem] font-extrabold">{String(N).padStart(2, '0')} milestones</p>
+          </div>
+        </motion.div>
       </div>
     </div>
   )
@@ -147,15 +140,11 @@ function SimpleGrid({ reduced }: { reduced: boolean }) {
 
 export function Achievements() {
   const reduced = useReducedMotion() ?? false
-  const desktop = useMediaQuery('(min-width: 1024px) and (min-height: 700px)')
+  const desktop = useMediaQuery('(min-width: 1024px)')
   const pinned = desktop && !reduced
   return (
-    <section
-      id="achievements"
-      aria-labelledby="achievements-title"
-      className={`border-t border-line bg-bg-soft ${pinned ? '' : 'pt-24 pb-16 sm:pt-28'}`}
-    >
-      {pinned ? <PinnedPocket /> : <SimpleGrid reduced={reduced} />}
+    <section id="achievements" aria-labelledby="achievements-title" className="border-t border-line bg-bg-soft pt-24 pb-16 sm:pt-28">
+      {pinned ? <PocketStage /> : <SimpleGrid reduced={reduced} />}
     </section>
   )
 }
