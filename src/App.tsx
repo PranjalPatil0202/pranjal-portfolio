@@ -1,4 +1,5 @@
-import { MotionConfig } from 'motion/react'
+import { Component, lazy, Suspense, type ReactNode } from 'react'
+import { MotionConfig, useReducedMotion } from 'motion/react'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
@@ -13,12 +14,34 @@ import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/fx/ScrollProgress'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
+// The traveling 3D shape loads in its own chunk after the page has painted
+const Companion = lazy(() => import('./components/three/Companion'))
+
+/** If WebGL fails, drop the 3D shape quietly; the CSS spheres in each slot stay visible */
+class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
+
 export default function App() {
   useSmoothScroll()
+  const reduced = useReducedMotion()
   return (
     // reducedMotion="user" disables transform animations for people who prefer reduced motion
     <MotionConfig reducedMotion="user">
       <ScrollProgress />
+      {!reduced && (
+        <Quiet>
+          <Suspense fallback={null}>
+            <Companion />
+          </Suspense>
+        </Quiet>
+      )}
       <Navbar />
       <main id="main">
         <Hero />

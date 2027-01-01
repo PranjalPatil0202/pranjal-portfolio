@@ -100,3 +100,18 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- traveling 3D shape ---------- */
+/* Page content sits above the fixed Companion canvas (z-index 1); section backgrounds stay below it */
+#main > section > .container-page,
+#main > section > .stage-above { position: relative; z-index: 2; }
+.slot-fallback { transition: opacity 0.4s; }
+.companion-live .slot-fallback { opacity: 0; }
+
+/* Orbit scene chips bob gently */
+@keyframes bob { 0%, 100% { transform: translate(var(--ax), calc(-50% - 4px)); } 50% { transform: translate(var(--ax), calc(-50% + 4px)); } }
+.orbit-chip { transform: translate(var(--ax), -50%); animation: bob 4.5s ease-in-out infinite; }
+
+/* 3D helpers */
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }

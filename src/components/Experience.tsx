@@ -4,6 +4,8 @@ import { Briefcase, MapPin, ShieldCheck } from 'lucide-react'
 import { experience } from '../data/experience'
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
+import { Slot } from './fx/Slot'
+import { Tilt } from './fx/Tilt'
 
 const ICONS = [Briefcase, ShieldCheck]
 
@@ -14,12 +16,15 @@ export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="border-t border-line bg-bg-soft py-24 sm:py-28">
       <div className="container-page">
-        <SectionHeading
-          id="experience-title"
-          eyebrow="Experience"
-          title="Where I've been building."
-          description="Hands-on work on a production hiring platform, plus a cloud security virtual internship."
-        />
+        <div className="flex items-start justify-between gap-8">
+          <SectionHeading
+            id="experience-title"
+            eyebrow="Experience"
+            title="Where I've been building."
+            description="Hands-on work on a production hiring platform, plus a cloud security virtual internship."
+          />
+          <Slot name="experience" color="#1d4ed8" className="mt-2 hidden h-28 w-28 shrink-0 lg:block" />
+        </div>
 
         <ol ref={listRef} className="relative mt-14 space-y-6">
           {/* Track + line that draws itself as you scroll */}
@@ -40,6 +45,7 @@ export function Experience() {
                   <Icon size={19} />
                 </span>
                 <Reveal delay={0.05 * i}>
+                  <Tilt max={3} radius="rounded-2xl">
                   <article className="card p-6 sm:p-8">
                     <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>
@@ -84,6 +90,7 @@ export function Experience() {
                       ))}
                     </ul>
                   </article>
+                  </Tilt>
                 </Reveal>
               </li>
             )

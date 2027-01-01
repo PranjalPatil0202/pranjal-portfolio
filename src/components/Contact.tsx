@@ -5,6 +5,8 @@ import { Reveal } from './ui/Reveal'
 import { WordReveal } from './fx/WordReveal'
 import { Button } from './ui/Button'
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
+import { PixelDissolve } from './fx/PixelDissolve'
+import { Slot } from './fx/Slot'
 
 export function Contact() {
   const [copied, setCopied] = useState(false)
@@ -21,13 +23,18 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="py-24 sm:py-28">
-      <div className="container-page">
-        <Reveal className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-white sm:px-12 sm:py-20">
-          <div aria-hidden="true" className="absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
-          <div aria-hidden="true" className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgb(37_99_235/0.55),transparent_65%)]" />
-          <div aria-hidden="true" className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgb(6_182_212/0.25),transparent_65%)]" />
+    <section id="contact" aria-labelledby="contact-title" className="bg-bg-soft">
+      {/* The page dissolves into the dark contact section, square by square */}
+      <PixelDissolve color="#0f172a" className="h-[34vh] min-h-[180px]" />
+      <div className="relative overflow-hidden bg-ink pt-10 pb-24 text-white sm:pb-32">
+        <div aria-hidden="true" className="absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
+        <div aria-hidden="true" className="absolute top-0 -right-24 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgb(37_99_235/0.45),transparent_65%)]" />
+        <div aria-hidden="true" className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgb(6_182_212/0.22),transparent_65%)]" />
+        {/* The traveling shape ends here, glowing behind the contact links */}
+        <Slot name="contact" color="#3b82f6" className="absolute top-[12%] right-[5%] hidden h-[min(340px,28vw)] w-[min(340px,28vw)] lg:block" />
 
+        <div className="container-page relative z-[2]">
+        <Reveal>
           <div className="relative grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <div>
               <p className="eyebrow !text-accent">
@@ -69,7 +76,7 @@ export function Contact() {
                   <a
                     href={href}
                     {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-white/25 hover:bg-white/[0.08]"
+                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur-md transition hover:border-white/25 hover:bg-white/[0.08]"
                   >
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-white">
                       <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -86,6 +93,7 @@ export function Contact() {
             </ul>
           </div>
         </Reveal>
+        </div>
       </div>
     </section>
   )

@@ -6,6 +6,7 @@ import { Button } from './ui/Button'
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
 import { WordReveal } from './fx/WordReveal'
 import { Magnetic } from './fx/Magnetic'
+import { Slot } from './fx/Slot'
 
 // The 3D scene loads in its own chunk, after the text has painted.
 const HeroScene = lazy(() => import('./three/HeroScene'))
@@ -181,6 +182,8 @@ export function Hero() {
             </SceneBoundary>
           </div>
 
+          {/* Where the traveling shape starts: over the hero's own blob, invisible here */}
+          <Slot name="hero" hidden className="absolute -top-[16%] -right-[20%] h-[32%] w-[32%]" />
           <div aria-hidden="true" className="absolute -inset-4 rounded-[2.2rem] bg-gradient-to-br from-brand/15 via-surface to-accent/15" />
           <div aria-hidden="true" className="absolute -inset-4 rounded-[2.2rem] border border-brand/10" />
           <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-surface shadow-lift">

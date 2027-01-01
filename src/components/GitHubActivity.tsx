@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import github from '../data/github.json'
 import { socials } from '../data/personal'
 import { Reveal } from './ui/Reveal'
+import { Tilt } from './fx/Tilt'
 import { GithubIcon } from './ui/BrandIcons'
 
 interface Repo {
@@ -54,11 +55,12 @@ export function GitHubActivity() {
           {repos.map((r, i) => (
             <li key={r.name}>
               <Reveal delay={0.04 * i} className="h-full">
+                <Tilt max={5} className="h-full">
                 <a
                   href={r.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group card flex h-full flex-col p-5 transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-lift"
+                  className="group card flex h-full flex-col p-5 transition duration-300 hover:border-brand/30 hover:shadow-lift"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-mono text-[0.9rem] font-semibold break-all text-ink group-hover:text-brand">{r.name}</h3>
@@ -75,6 +77,7 @@ export function GitHubActivity() {
                     <span>Updated {fmt.format(new Date(r.pushedAt))}</span>
                   </div>
                 </a>
+                </Tilt>
               </Reveal>
             </li>
           ))}

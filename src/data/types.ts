@@ -63,6 +63,8 @@ export interface Certification {
   issuer: string
   title: string
   code?: string
+  /** One line on what the course covers, shown on the back of the card */
+  focus: string
   /** Add a real verification URL later; the button stays hidden until then */
   verifyUrl?: string
 }
