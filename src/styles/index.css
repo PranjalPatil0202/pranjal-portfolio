@@ -136,6 +136,3 @@ html.lenis, html.lenis body { height: auto; }
   .glass-glow { opacity: 0.6; }
   .glass-frost { background: rgb(255 255 255 / 0.7); }
 }
-
-/* Custom cursor replaces the arrow (mouse devices only; see CustomCursor.tsx) */
-.has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
