@@ -5,7 +5,7 @@ import { PLAY_INTRO } from '../../lib/intro'
 /**
  * Intro: small 3D cubes fly in and build the "PP" logo, hold for a moment with the name,
  * then burst outward while the white screen fades to reveal the hero.
- * Plays once per session (see lib/intro.ts); click, tap or Escape skips it.
+ * Plays on every page load (see lib/intro.ts); click, tap or Escape skips it.
  */
 
 // 5 x 7 pixel letters
