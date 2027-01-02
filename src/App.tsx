@@ -17,7 +17,9 @@ import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { useAfterIntro } from './lib/intro'
 
 // The traveling 3D shape loads in its own chunk after the page has painted
-const Companion = lazy(() => import('./components/three/Companion'))
+const loadCompanion = () => import('./components/three/Companion')
+if (typeof window !== 'undefined') setTimeout(() => void loadCompanion(), 300)
+const Companion = lazy(loadCompanion)
 
 /** If WebGL fails, drop the 3D shape quietly; the CSS spheres in each slot stay visible */
 class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {

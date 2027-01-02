@@ -18,13 +18,16 @@ export const PLAY_INTRO = decide()
 /** Seconds the hero entrance waits for the intro to finish */
 export const INTRO_DELAY = PLAY_INTRO ? 1.55 : 0
 
-/** True once the intro has finished (immediately if it isn't playing), so heavy 3D can wait for it */
-export function useAfterIntro() {
+/**
+ * True once `fraction` of the intro has played (immediately if it isn't playing),
+ * so heavy 3D can wait for it. 1 = after the intro; lower starts under the fading overlay.
+ */
+export function useAfterIntro(fraction = 1) {
   const [done, setDone] = useState(!PLAY_INTRO)
   useEffect(() => {
     if (done) return
-    const t = setTimeout(() => setDone(true), INTRO_DELAY * 1000 + 100)
+    const t = setTimeout(() => setDone(true), INTRO_DELAY * 1000 * fraction + 100)
     return () => clearTimeout(t)
-  }, [done])
+  }, [done, fraction])
   return done
 }

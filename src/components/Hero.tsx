@@ -10,7 +10,10 @@ import { Slot } from './fx/Slot'
 import { INTRO_DELAY, useAfterIntro } from '../lib/intro'
 
 // The 3D scene loads in its own chunk, after the text has painted.
-const HeroScene = lazy(() => import('./three/HeroScene'))
+// Start downloading the 3D scene right away, while the intro plays, so it is ready when the intro ends
+const loadHeroScene = () => import('./three/HeroScene')
+if (typeof window !== 'undefined') void loadHeroScene()
+const HeroScene = lazy(loadHeroScene)
 
 const ease = [0.22, 1, 0.36, 1] as const
 const item = (delay: number) => ({
@@ -42,8 +45,8 @@ const HEADLINE = 'Building Intelligent Software. Engineering Scalable Solutions.
 
 export function Hero() {
   const reduced = useReducedMotion() ?? false
-  // The 3D scene loads after the intro, so the intro plays smoothly
-  const introDone = useAfterIntro()
+  // The (already downloaded) 3D scene mounts as the intro starts fading, so it is drawn the moment the hero appears
+  const introDone = useAfterIntro(0.85)
   const sectionRef = useRef<HTMLElement>(null)
   // 0 at the top of the page, 1 once the hero has scrolled out of view
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
