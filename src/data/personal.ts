@@ -19,7 +19,7 @@ export const personal = {
       school: "PCET's Pimpri Chinchwad University, Pune",
       degree: 'B.Tech in Computer Science Engineering',
       period: '2023 – 2027',
-      result: 'CGPA 9.1',
+      result: 'CGPA 9.09',
     },
     {
       school: 'S.B. Patil College of Science and Commerce, Ravet',

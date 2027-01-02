@@ -20,7 +20,7 @@ const FOCUS = [
  * side decides which edge the chip hangs from, so it never leaves the scene.
  */
 const ORBIT = [
-  { k: 'CGPA', v: '9.1', x: 50, y: 7, side: 'center' },
+  { k: 'CGPA', v: '9.09', x: 50, y: 7, side: 'center' },
   { k: 'Degree', v: 'B.Tech CSE ’27', x: 88, y: 34, side: 'right' },
   { k: 'Internship', v: 'Completed', x: 80, y: 84, side: 'right' },
   { k: 'Stack', v: 'Full-stack', x: 20, y: 84, side: 'left' },
@@ -109,7 +109,7 @@ export function About() {
               <p className="mt-8 font-display text-[1.35rem] leading-snug font-semibold text-ink sm:text-[1.55rem]">
                 I&rsquo;m a final-year Computer Science Engineering student at PCET&rsquo;s Pimpri Chinchwad University{' '}
                 <span className="text-brand">
-                  (CGPA <CountUp to={9.1} decimals={1} />)
+                  (CGPA <CountUp to={9.09} decimals={2} />)
                 </span>{' '}
                 who enjoys building software end to end, from REST APIs and databases to React interfaces and AI features.
               </p>
